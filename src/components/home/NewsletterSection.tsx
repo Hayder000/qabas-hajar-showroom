@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { useHasHydrated, useShowroomStore } from '@/store/useShowroomStore';
+import { GALLERY_EASE, GalleryReveal } from '@/components/ui/ShowroomMotion';
 
 export function NewsletterSection() {
   const t = useTranslations('Home');
@@ -29,7 +31,7 @@ export function NewsletterSection() {
 
   return (
     <section className="border-hairline bg-plinth border-t">
-      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+      <GalleryReveal className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:px-8">
         <div className="max-w-lg space-y-1.5">
           <h2 className="font-display-title text-basalt text-2xl font-semibold">
             {t('newsletterTitle')}
@@ -39,12 +41,15 @@ export function NewsletterSection() {
 
         <div className="w-full max-w-md">
           {activeEmail ? (
-            <p
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.32, ease: GALLERY_EASE }}
               role="status"
               className="border-bronze/40 bg-chalk text-bronze border px-4 py-3 text-sm"
             >
               {t('newsletterSuccess', { email: activeEmail })}
-            </p>
+            </motion.p>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-2">
               <div className="flex flex-col gap-2 sm:flex-row">
@@ -61,12 +66,13 @@ export function NewsletterSection() {
                   placeholder={t('newsletterPlaceholder')}
                   className="border-hairline bg-chalk text-basalt placeholder:text-slate/70 min-h-[48px] flex-1 border px-4 text-base"
                 />
-                <button
+                <motion.button
                   type="submit"
+                  whileTap={{ scale: 0.97 }}
                   className="bg-bronze hover:bg-bronze-hover min-h-[48px] px-6 text-sm font-medium text-white transition-colors"
                 >
                   {t('newsletterSubmit')}
-                </button>
+                </motion.button>
               </div>
               {error ? (
                 <p role="alert" className="text-xs text-red-700">
@@ -76,7 +82,7 @@ export function NewsletterSection() {
             </form>
           )}
         </div>
-      </div>
+      </GalleryReveal>
     </section>
   );
 }

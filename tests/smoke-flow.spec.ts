@@ -72,17 +72,18 @@ test.describe('Qabas & Hajar storefront smoke flow', () => {
     const activate3dBtn = page.getByRole('button', { name: /تفعيل المعاينة ثلاثية الأبعاد/ });
     if (await activate3dBtn.isVisible()) {
       await activate3dBtn.click();
-      await page.waitForTimeout(800);
     }
-    const viewerCount = await page.locator('model-viewer').count();
-    const fallbackFlag = await page
-      .locator('[data-webgl-fallback]')
-      .getAttribute('data-webgl-fallback');
-    expect(viewerCount > 0 || fallbackFlag === 'true').toBeTruthy();
+    await expect(page.locator('model-viewer, [data-webgl-fallback="true"]').first()).toBeVisible({
+      timeout: 10_000,
+    });
 
-    // 4. Add to Cart & verify Cart Drawer opens with JOD formatting
+    // 4. Add to Cart -> shows toast without auto-opening Cart, then open Cart via toast button
     const mainAddToCart = page.locator('main button', { hasText: 'أضف إلى السلة' }).first();
     await mainAddToCart.click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'السلة (1)' })).toBeVisible();
+    await expect(page.getByText('تمت الإضافة إلى السلة')).toBeVisible();
+    await page.getByRole('button', { name: 'عرض السلة' }).click();
     const cartDialog = page.getByRole('dialog');
     await expect(cartDialog).toBeVisible();
     await expect(cartDialog.getByText('مصباح قبس القوسي')).toBeVisible();

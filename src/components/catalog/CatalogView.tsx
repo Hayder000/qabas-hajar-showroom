@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState, useSyncExternalStore } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useLocale, useTranslations } from 'next-intl';
 import { Scale, Search, SlidersHorizontal, X } from 'lucide-react';
@@ -8,6 +9,11 @@ import { Link, type AppLocale } from '@/i18n/routing';
 import { CATALOG_PRODUCTS, getProductBySlug, isProductInStock } from '@/data/catalog';
 import { useHasHydrated, useShowroomStore } from '@/store/useShowroomStore';
 import { ProductCard } from '@/components/ui/ProductCard';
+import {
+  GALLERY_EASE,
+  PANEL_ENTER_TRANSITION,
+  PANEL_EXIT_TRANSITION,
+} from '@/components/ui/ShowroomMotion';
 import { CatalogFilterControls, type CatalogFilterState } from './CatalogFilterControls';
 import { QuickViewDialog } from './QuickViewDialog';
 import type { CategoryId, Product } from '@/types/showroom';
@@ -173,47 +179,66 @@ export function CatalogView() {
                 <span>{t('filtersButton')}</span>
               </button>
             </Dialog.Trigger>
-            <Dialog.Portal>
-              <Dialog.Overlay className="bg-basalt/45 fixed inset-0 z-50 backdrop-blur-[2px]" />
-              <Dialog.Content
-                dir={locale === 'ar' ? 'rtl' : 'ltr'}
-                className="border-hairline bg-chalk fixed inset-x-0 bottom-0 z-50 flex max-h-[84svh] flex-col rounded-t-2xl border-t shadow-2xl outline-none"
-                style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
-              >
-                <div className="border-hairline flex items-center justify-between border-b px-5 py-4">
-                  <Dialog.Title className="font-display-title text-basalt text-lg font-semibold">
-                    {t('filtersTitle')}
-                  </Dialog.Title>
-                  <Dialog.Close asChild>
-                    <button
-                      type="button"
-                      aria-label={t('filtersTitle')}
-                      className="border-hairline text-basalt inline-flex min-h-[44px] min-w-[44px] items-center justify-center border"
+            <AnimatePresence>
+              {mobileSheetOpen ? (
+                <Dialog.Portal forceMount>
+                  <Dialog.Overlay asChild forceMount>
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={PANEL_EXIT_TRANSITION}
+                      className="bg-basalt/45 fixed inset-0 z-50 backdrop-blur-[2px]"
+                    />
+                  </Dialog.Overlay>
+                  <Dialog.Content asChild forceMount>
+                    <motion.div
+                      dir={locale === 'ar' ? 'rtl' : 'ltr'}
+                      initial={{ y: '100%' }}
+                      animate={{ y: 0 }}
+                      exit={{ y: '100%' }}
+                      transition={PANEL_ENTER_TRANSITION}
+                      className="border-hairline bg-chalk fixed inset-x-0 bottom-0 z-50 flex max-h-[84svh] flex-col rounded-t-2xl border-t shadow-2xl outline-none"
+                      style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
                     >
-                      <X className="h-5 w-5" aria-hidden="true" />
-                    </button>
-                  </Dialog.Close>
-                </div>
+                      <div className="border-hairline flex items-center justify-between border-b px-5 py-4">
+                        <Dialog.Title className="font-display-title text-basalt text-lg font-semibold">
+                          {t('filtersTitle')}
+                        </Dialog.Title>
+                        <Dialog.Close asChild>
+                          <button
+                            type="button"
+                            aria-label={t('filtersTitle')}
+                            className="border-hairline text-basalt hover:border-bronze inline-flex min-h-[44px] min-w-[44px] items-center justify-center border transition-colors"
+                          >
+                            <X className="h-5 w-5" aria-hidden="true" />
+                          </button>
+                        </Dialog.Close>
+                      </div>
 
-                <div className="flex-1 overflow-y-auto overscroll-contain p-5">
-                  <CatalogFilterControls
-                    filters={filters}
-                    onChange={handleFilterChange}
-                    onReset={resetAll}
-                  />
-                </div>
+                      <div className="flex-1 overflow-y-auto overscroll-contain p-5">
+                        <CatalogFilterControls
+                          filters={filters}
+                          onChange={handleFilterChange}
+                          onReset={resetAll}
+                        />
+                      </div>
 
-                <div className="border-hairline bg-plaster border-t px-5 pt-3">
-                  <button
-                    type="button"
-                    onClick={() => setMobileSheetOpen(false)}
-                    className="bg-bronze min-h-[48px] w-full px-5 py-3 text-sm font-medium text-white"
-                  >
-                    {t('applyFilters', { count: filteredProducts.length })}
-                  </button>
-                </div>
-              </Dialog.Content>
-            </Dialog.Portal>
+                      <div className="border-hairline bg-plaster border-t px-5 pt-3">
+                        <motion.button
+                          type="button"
+                          whileTap={{ scale: 0.98 }}
+                          onClick={() => setMobileSheetOpen(false)}
+                          className="bg-bronze hover:bg-bronze-hover min-h-[48px] w-full px-5 py-3 text-sm font-medium text-white transition-colors"
+                        >
+                          {t('applyFilters', { count: filteredProducts.length })}
+                        </motion.button>
+                      </div>
+                    </motion.div>
+                  </Dialog.Content>
+                </Dialog.Portal>
+              ) : null}
+            </AnimatePresence>
           </Dialog.Root>
 
           <div className="flex flex-1 items-center gap-2 sm:flex-none">
@@ -292,52 +317,58 @@ export function CatalogView() {
         onClose={() => setQuickViewTarget(null)}
       />
 
-      {activeCompare.length > 0 ? (
-        <div
-          className="no-print border-hairline bg-chalk/95 fixed inset-x-0 bottom-0 z-30 border-t shadow-lg backdrop-blur-md"
-          style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
-        >
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 pt-3 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-basalt inline-flex items-center gap-1.5 text-sm font-semibold">
-                <Scale className="text-bronze h-4 w-4" aria-hidden="true" />
-                <span>{t('compareTrayLabel', { count: activeCompare.length })}</span>
-              </span>
-              {activeCompare.map((slug) => {
-                const p = getProductBySlug(slug);
-                if (!p) return null;
-                return (
-                  <button
-                    key={slug}
-                    type="button"
-                    onClick={() => removeCompare(slug)}
-                    className="border-hairline bg-plaster text-basalt hover:border-bronze inline-flex min-h-[44px] items-center gap-1.5 border px-2.5 text-xs"
-                  >
-                    <span>{p.name[locale]}</span>
-                    <X className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                );
-              })}
-            </div>
+      <AnimatePresence>
+        {activeCompare.length > 0 ? (
+          <motion.div
+            initial={{ opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 36 }}
+            transition={{ duration: 0.34, ease: GALLERY_EASE }}
+            className="no-print border-hairline bg-chalk/95 fixed inset-x-0 bottom-0 z-30 border-t shadow-lg backdrop-blur-md"
+            style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+          >
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 pt-3 sm:px-6 lg:px-8">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-basalt inline-flex items-center gap-1.5 text-sm font-semibold">
+                  <Scale className="text-bronze h-4 w-4" aria-hidden="true" />
+                  <span>{t('compareTrayLabel', { count: activeCompare.length })}</span>
+                </span>
+                {activeCompare.map((slug) => {
+                  const p = getProductBySlug(slug);
+                  if (!p) return null;
+                  return (
+                    <button
+                      key={slug}
+                      type="button"
+                      onClick={() => removeCompare(slug)}
+                      className="border-hairline bg-plaster text-basalt hover:border-bronze inline-flex min-h-[44px] items-center gap-1.5 border px-2.5 text-xs transition-colors"
+                    >
+                      <span>{p.name[locale]}</span>
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  );
+                })}
+              </div>
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={clearCompare}
-                className="border-hairline text-slate hover:text-basalt min-h-[44px] border px-3 text-xs font-medium"
-              >
-                {t('clearCompare')}
-              </button>
-              <Link
-                href="/compare"
-                className="bg-bronze hover:bg-bronze-hover inline-flex min-h-[44px] items-center justify-center px-5 text-sm font-medium text-white"
-              >
-                {t('compareNow')}
-              </Link>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={clearCompare}
+                  className="border-hairline text-slate hover:text-basalt min-h-[44px] border px-3 text-xs font-medium transition-colors"
+                >
+                  {t('clearCompare')}
+                </button>
+                <Link
+                  href="/compare"
+                  className="bg-bronze hover:bg-bronze-hover inline-flex min-h-[44px] items-center justify-center px-5 text-sm font-medium text-white transition-colors"
+                >
+                  {t('compareNow')}
+                </Link>
+              </div>
             </div>
-          </div>
-        </div>
-      ) : null}
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }

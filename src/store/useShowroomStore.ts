@@ -10,9 +10,17 @@ export const PROMO_CODES: Record<string, number> = {
   AMMAN15: 0.15,
 };
 
+interface CartFeedback {
+  id: number;
+  productSlug: string;
+  variantId: string;
+  quantity: number;
+}
+
 interface ShowroomState {
   cart: CartItem[];
   cartOpen: boolean;
+  cartFeedback: CartFeedback | null;
   promoCode: string | null;
   wishlist: string[];
   compareSlugs: string[];
@@ -22,6 +30,7 @@ interface ShowroomState {
 
   openCart: () => void;
   closeCart: () => void;
+  dismissCartFeedback: () => void;
   addToCart: (productSlug: string, variantId: string, quantity?: number) => void;
   updateQuantity: (productSlug: string, variantId: string, quantity: number) => void;
   removeFromCart: (productSlug: string, variantId: string) => void;
@@ -43,6 +52,7 @@ export const useShowroomStore = create<ShowroomState>()(
     (set, get) => ({
       cart: [],
       cartOpen: false,
+      cartFeedback: null,
       promoCode: null,
       wishlist: [],
       compareSlugs: [],
@@ -50,27 +60,35 @@ export const useShowroomStore = create<ShowroomState>()(
       newsletterEmail: null,
       lastOrder: null,
 
-      openCart: () => set({ cartOpen: true }),
+      openCart: () => set({ cartOpen: true, cartFeedback: null }),
       closeCart: () => set({ cartOpen: false }),
+      dismissCartFeedback: () => set({ cartFeedback: null }),
 
       addToCart: (productSlug, variantId, quantity = 1) =>
         set((state) => {
+          const safeQty = Math.max(1, quantity);
+          const feedback: CartFeedback = {
+            id: Date.now(),
+            productSlug,
+            variantId,
+            quantity: safeQty,
+          };
           const existing = state.cart.find(
             (item) => item.productSlug === productSlug && item.variantId === variantId,
           );
           if (existing) {
             return {
-              cartOpen: true,
+              cartFeedback: feedback,
               cart: state.cart.map((item) =>
                 item.productSlug === productSlug && item.variantId === variantId
-                  ? { ...item, quantity: Math.min(20, item.quantity + quantity) }
+                  ? { ...item, quantity: Math.min(20, item.quantity + safeQty) }
                   : item,
               ),
             };
           }
           return {
-            cartOpen: true,
-            cart: [...state.cart, { productSlug, variantId, quantity: Math.max(1, quantity) }],
+            cartFeedback: feedback,
+            cart: [...state.cart, { productSlug, variantId, quantity: safeQty }],
           };
         }),
 

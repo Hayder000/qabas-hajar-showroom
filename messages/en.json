@@ -133,7 +133,8 @@
     "removeCompare": "Remove from compare",
     "compareLimit": "You can compare up to 3 pieces",
     "viewDetails": "Details & 3D",
-    "selectFinish": "Select {name} finish"
+    "selectFinish": "Select {name} finish",
+    "addedShort": "Added"
   },
   "Wishlist": {
     "title": "Saved Wishlist",
@@ -242,7 +243,9 @@
     "checkoutCta": "Proceed to Checkout (Demo)",
     "decreaseQty": "Decrease quantity",
     "increaseQty": "Increase quantity",
-    "removeItem": "Remove item"
+    "removeItem": "Remove item",
+    "addedToastTitle": "Added to your selection",
+    "viewCart": "View cart"
   },
   "Footer": {
     "showroomTitle": "Abdoun Showroom — Amman",

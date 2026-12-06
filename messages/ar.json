@@ -133,7 +133,8 @@
     "removeCompare": "إزالة من المقارنة",
     "compareLimit": "يمكن مقارنة ٣ منتجات كحد أقصى",
     "viewDetails": "التفاصيل والـ 3D",
-    "selectFinish": "اختيار تشطيب {name}"
+    "selectFinish": "اختيار تشطيب {name}",
+    "addedShort": "تمت الإضافة"
   },
   "Wishlist": {
     "title": "قائمة المفضلة",
@@ -242,7 +243,9 @@
     "checkoutCta": "إتمام الطلب (وضع تجريبي)",
     "decreaseQty": "تقليل الكمية",
     "increaseQty": "زيادة الكمية",
-    "removeItem": "حذف القطعة"
+    "removeItem": "حذف القطعة",
+    "addedToastTitle": "تمت الإضافة إلى السلة",
+    "viewCart": "عرض السلة"
   },
   "Footer": {
     "showroomTitle": "معرض عبدون — عمّان",

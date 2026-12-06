@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { CRAFT_GALLERY_PHOTOS } from '@/data/lifestyle';
+import { GalleryReveal } from '@/components/ui/ShowroomMotion';
 
 export function CraftsmanshipSection() {
   const t = useTranslations('Home');
@@ -15,7 +16,7 @@ export function CraftsmanshipSection() {
 
   return (
     <section className="bg-timber text-plaster">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
+      <GalleryReveal className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
         <div className="space-y-6 lg:col-span-6">
           <h2 className="font-display-title text-plaster text-3xl font-semibold sm:text-4xl">
             {t('craftTitle')}
@@ -65,7 +66,7 @@ export function CraftsmanshipSection() {
             />
           </div>
         </div>
-      </div>
+      </GalleryReveal>
     </section>
   );
 }

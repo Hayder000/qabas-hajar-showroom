@@ -9,6 +9,8 @@ import { DemoBanner } from '@/components/layout/DemoBanner';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CartDrawer } from '@/components/cart/CartDrawer';
+import { AddToCartToast } from '@/components/cart/AddToCartToast';
+import { PageEntranceShell, ShowroomMotionProvider } from '@/components/ui/ShowroomMotion';
 
 const tenorSans = Tenor_Sans({
   subsets: ['latin'],
@@ -92,19 +94,22 @@ export default async function LocaleLayout({
     >
       <body className="bg-plaster text-basalt flex min-h-svh flex-col antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <a
-            href="#main-content"
-            className="focus:bg-bronze sr-only start-0 top-0 focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
-          >
-            {tNav('skipToContent')}
-          </a>
-          <DemoBanner />
-          <Header />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <CartDrawer />
+          <ShowroomMotionProvider>
+            <a
+              href="#main-content"
+              className="focus:bg-bronze sr-only start-0 top-0 focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+            >
+              {tNav('skipToContent')}
+            </a>
+            <DemoBanner />
+            <Header />
+            <main id="main-content" className="flex-1 overflow-x-clip">
+              <PageEntranceShell>{children}</PageEntranceShell>
+            </main>
+            <Footer />
+            <CartDrawer />
+            <AddToCartToast />
+          </ShowroomMotionProvider>
         </NextIntlClientProvider>
       </body>
     </html>

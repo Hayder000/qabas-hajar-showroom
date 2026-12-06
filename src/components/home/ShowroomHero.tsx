@@ -33,12 +33,7 @@ export function ShowroomHero() {
   return (
     <section ref={stageRef} className="border-hairline bg-plaster border-b">
       <div className="mx-auto grid min-h-[calc(100svh-7.5rem)] max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-14">
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="space-y-6 lg:col-span-5"
-        >
+        <div className="space-y-6 lg:col-span-5">
           <div className="space-y-4">
             <h1 className="font-display-title text-basalt text-[1.85rem] leading-[1.18] font-semibold sm:text-5xl lg:text-[3.35rem] rtl:leading-[1.45]">
               {t('heroTitle')}
@@ -75,9 +70,10 @@ export function ShowroomHero() {
               {spotlight.variants.map((variant) => {
                 const selected = variant.id === activeVariant.id;
                 return (
-                  <button
+                  <motion.button
                     key={variant.id}
                     type="button"
+                    whileTap={{ scale: 0.96 }}
                     onClick={() => {
                       setActiveVariantId(variant.id);
                       setHasInteracted(true);
@@ -95,12 +91,12 @@ export function ShowroomHero() {
                       aria-hidden="true"
                     />
                     <span>{variant.name[locale]}</span>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
           </div>
-        </motion.div>
+        </div>
 
         <div className="lg:col-span-7">
           <div className="border-hairline bg-plinth relative overflow-hidden border">
@@ -108,16 +104,24 @@ export function ShowroomHero() {
               style={{ scale: mediaScale, y: mediaY }}
               className="aspect-square w-full sm:aspect-[6/5]"
             >
-              <img
-                src={displaySrc}
-                alt={`${spotlight.name[locale]} — ${activeVariant.name[locale]}`}
-                width={1200}
-                height={1200}
-                fetchPriority="high"
-                loading="eager"
-                decoding="sync"
-                className="h-full w-full object-contain"
-              />
+              <motion.div
+                key={displaySrc}
+                initial={hasInteracted && !shouldReduceMotion ? { opacity: 0.45 } : false}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full w-full"
+              >
+                <img
+                  src={displaySrc}
+                  alt={`${spotlight.name[locale]} — ${activeVariant.name[locale]}`}
+                  width={1200}
+                  height={1200}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="sync"
+                  className="h-full w-full object-contain"
+                />
+              </motion.div>
             </motion.div>
 
             <div className="border-hairline bg-chalk/90 flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3 backdrop-blur-sm sm:px-5">

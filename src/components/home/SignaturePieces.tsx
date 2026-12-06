@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { CATALOG_PRODUCTS } from '@/data/catalog';
 import { ProductCard } from '@/components/ui/ProductCard';
+import { GalleryReveal } from '@/components/ui/ShowroomMotion';
 
 const SIGNATURE_SLUGS = [
   'coffee_table_round_01',
@@ -20,7 +21,7 @@ export function SignaturePieces() {
 
   return (
     <section className="border-hairline bg-chalk border-t">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <GalleryReveal className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="border-hairline flex flex-col items-start justify-between gap-4 border-b pb-6 sm:flex-row sm:items-end">
           <div className="space-y-1.5">
             <h2 className="font-display-title text-basalt text-2xl font-semibold sm:text-3xl">
@@ -41,7 +42,7 @@ export function SignaturePieces() {
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
-      </div>
+      </GalleryReveal>
     </section>
   );
 }

@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Heart, Minus, Plus, Scale, Star, Truck } from 'lucide-react';
+import { Check, Heart, Minus, Plus, Scale, Star, Truck } from 'lucide-react';
 import { Link, type AppLocale } from '@/i18n/routing';
 import { formatDateLocalized, formatJod } from '@/lib/format';
 import {
@@ -18,6 +19,7 @@ import {
 } from '@/data/governorates';
 import { SEEDED_REVIEWS } from '@/data/reviews';
 import { useHasHydrated, useShowroomStore } from '@/store/useShowroomStore';
+import { GALLERY_EASE } from '@/components/ui/ShowroomMotion';
 import { LazyModelViewer } from './LazyModelViewer';
 import { ProductCard } from '@/components/ui/ProductCard';
 import type { Product } from '@/types/showroom';
@@ -38,6 +40,8 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
   const [quantity, setQuantity] = useState<number>(1);
   const [governorateId, setGovernorateId] = useState<string>('amman');
   const [compareNotice, setCompareNotice] = useState(false);
+  const [justAdded, setJustAdded] = useState(false);
+  const addedTimerRef = useRef<number | null>(null);
 
   const wishlist = useShowroomStore((s) => s.wishlist);
   const compareSlugs = useShowroomStore((s) => s.compareSlugs);
@@ -83,6 +87,15 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
       setCompareNotice(true);
       setTimeout(() => setCompareNotice(false), 2600);
     }
+  }
+
+  function handleAddToCart() {
+    addToCart(product.slug, activeVariant.id, quantity);
+    setJustAdded(true);
+    if (addedTimerRef.current !== null) {
+      window.clearTimeout(addedTimerRef.current);
+    }
+    addedTimerRef.current = window.setTimeout(() => setJustAdded(false), 1400);
   }
 
   return (
@@ -153,9 +166,10 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               {product.variants.map((variant) => {
                 const selected = variant.id === activeVariant.id;
                 return (
-                  <button
+                  <motion.button
                     key={variant.id}
                     type="button"
+                    whileTap={{ scale: 0.96 }}
                     onClick={() => setVariantId(variant.id)}
                     aria-pressed={selected}
                     className={`inline-flex min-h-[44px] items-center gap-2 border px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm ${
@@ -170,7 +184,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                       aria-hidden="true"
                     />
                     <span>{variant.name[locale]}</span>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
@@ -184,7 +198,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   aria-label={tCart('decreaseQty')}
-                  className="text-basalt hover:bg-plaster inline-flex h-12 w-12 items-center justify-center"
+                  className="text-basalt hover:bg-plaster inline-flex h-12 w-12 items-center justify-center transition-colors"
                 >
                   <Minus className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -195,23 +209,32 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                   type="button"
                   onClick={() => setQuantity((q) => Math.min(20, q + 1))}
                   aria-label={tCart('increaseQty')}
-                  className="text-basalt hover:bg-plaster inline-flex h-12 w-12 items-center justify-center"
+                  className="text-basalt hover:bg-plaster inline-flex h-12 w-12 items-center justify-center transition-colors"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
 
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.98 }}
                 disabled={!activeVariant.inStock}
-                onClick={() => addToCart(product.slug, activeVariant.id, quantity)}
-                className="bg-bronze hover:bg-bronze-hover disabled:bg-hairline disabled:text-slate min-h-[48px] flex-1 px-6 py-3 text-sm font-medium text-white transition-colors disabled:cursor-not-allowed"
+                onClick={handleAddToCart}
+                className="bg-bronze hover:bg-bronze-hover disabled:bg-hairline disabled:text-slate inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white transition-colors disabled:cursor-not-allowed"
               >
-                {activeVariant.inStock ? t('addToCart') : t('outOfStock')}
-              </button>
+                {justAdded ? <Check className="h-4 w-4 shrink-0" aria-hidden="true" /> : null}
+                <span>
+                  {!activeVariant.inStock
+                    ? t('outOfStock')
+                    : justAdded
+                      ? tCard('addedShort')
+                      : t('addToCart')}
+                </span>
+              </motion.button>
 
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.92 }}
                 onClick={() => toggleWishlist(product.slug)}
                 aria-label={isWishlisted ? tCard('removeWishlist') : tCard('addWishlist')}
                 aria-pressed={isWishlisted}
@@ -226,10 +249,11 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                   fill={isWishlisted ? 'currentColor' : 'none'}
                   aria-hidden="true"
                 />
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.92 }}
                 onClick={handleCompare}
                 aria-label={isCompared ? tCard('removeCompare') : tCard('addCompare')}
                 aria-pressed={isCompared}
@@ -240,13 +264,22 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 }`}
               >
                 <Scale className="h-5 w-5" aria-hidden="true" />
-              </button>
+              </motion.button>
             </div>
-            {compareNotice ? (
-              <p role="status" className="text-bronze text-xs font-medium">
-                {tCard('compareLimit')}
-              </p>
-            ) : null}
+            <AnimatePresence>
+              {compareNotice ? (
+                <motion.p
+                  role="status"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 4 }}
+                  transition={{ duration: 0.22, ease: GALLERY_EASE }}
+                  className="text-bronze text-xs font-medium"
+                >
+                  {tCard('compareLimit')}
+                </motion.p>
+              ) : null}
+            </AnimatePresence>
           </div>
 
           {/* Governorate Delivery Estimator */}
@@ -431,14 +464,22 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               <bdi dir="ltr">{formatJod(unitPrice, locale)}</bdi>
             </p>
           </div>
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.97 }}
             disabled={!activeVariant.inStock}
-            onClick={() => addToCart(product.slug, activeVariant.id, quantity)}
-            className="bg-bronze hover:bg-bronze-hover disabled:bg-hairline disabled:text-slate min-h-[48px] shrink-0 px-5 py-2.5 text-sm font-medium text-white"
+            onClick={handleAddToCart}
+            className="bg-bronze hover:bg-bronze-hover disabled:bg-hairline disabled:text-slate inline-flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 px-5 py-2.5 text-sm font-medium text-white transition-colors"
           >
-            {activeVariant.inStock ? t('addToCart') : t('outOfStock')}
-          </button>
+            {justAdded ? <Check className="h-4 w-4 shrink-0" aria-hidden="true" /> : null}
+            <span>
+              {!activeVariant.inStock
+                ? t('outOfStock')
+                : justAdded
+                  ? tCard('addedShort')
+                  : t('addToCart')}
+            </span>
+          </motion.button>
         </div>
       </div>
     </div>

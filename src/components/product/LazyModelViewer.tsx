@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import {
   Box,
@@ -17,6 +18,7 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import type { AppLocale } from '@/i18n/routing';
+import { GALLERY_EASE } from '@/components/ui/ShowroomMotion';
 import type { DimensionHotspot, Product, ProductVariant } from '@/types/showroom';
 import type { ModelViewerElementInstance } from '@/types/model-viewer';
 
@@ -139,10 +141,10 @@ export function LazyModelViewer({ product, variant }: LazyModelViewerProps) {
     let armed = false;
     const armTimer = window.setTimeout(() => {
       armed = true;
-    }, 250);
+    }, 350);
 
     const tryAutoLoadOnScroll = () => {
-      if (armed && isVisible && window.scrollY > 40) {
+      if (armed && isVisible && window.scrollY > 140) {
         cleanup();
         void loadModelViewerModule();
       }
@@ -158,7 +160,7 @@ export function LazyModelViewer({ product, variant }: LazyModelViewerProps) {
       observer = new IntersectionObserver(
         (entries) => {
           isVisible = entries.some((entry) => entry.isIntersecting);
-          if (armed && isVisible && window.scrollY > 40) {
+          if (armed && isVisible && window.scrollY > 140) {
             cleanup();
             void loadModelViewerModule();
           }
@@ -246,17 +248,25 @@ export function LazyModelViewer({ product, variant }: LazyModelViewerProps) {
       >
         {!scriptLoaded || webglUnavailable ? (
           <div className="relative h-full w-full">
-            <img
-              src={variant.posterSrc}
-              alt={`${product.name[locale]} — ${variant.name[locale]}`}
-              width={1000}
-              height={1200}
-              fetchPriority="high"
-              loading="eager"
-              decoding="sync"
-              className="h-full w-full object-cover"
-            />
-            <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-2">
+            <motion.div
+              key={variant.posterSrc}
+              initial={{ opacity: 0.5 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.28, ease: GALLERY_EASE }}
+              className="h-full w-full"
+            >
+              <img
+                src={variant.posterSrc}
+                alt={`${product.name[locale]} — ${variant.name[locale]}`}
+                width={1000}
+                height={1200}
+                fetchPriority="high"
+                loading="eager"
+                decoding="sync"
+                className="h-full w-full object-cover"
+              />
+            </motion.div>
+            <div className="absolute inset-x-4 top-3.5 flex flex-wrap items-center justify-between gap-2 sm:top-auto sm:bottom-4">
               {webglUnavailable ? (
                 <p
                   role="status"
@@ -265,65 +275,73 @@ export function LazyModelViewer({ product, variant }: LazyModelViewerProps) {
                   {t('webglFallbackNotice')}
                 </p>
               ) : (
-                <button
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.96 }}
                   onClick={() => void loadModelViewerModule()}
-                  className="border-basalt bg-chalk/95 text-basalt hover:bg-basalt inline-flex min-h-[44px] items-center gap-2 border px-4 py-2 text-xs font-medium hover:text-white"
+                  className="border-basalt bg-chalk/95 text-basalt hover:bg-basalt inline-flex min-h-[44px] scroll-mb-28 items-center gap-2 border px-4 py-2 text-xs font-medium transition-colors hover:text-white"
                 >
                   <Box className="h-4 w-4" aria-hidden="true" />
                   <span>{viewerActivated ? t('loading3d') : t('inspect3dButton')}</span>
-                </button>
+                </motion.button>
               )}
             </div>
           </div>
         ) : (
-          <model-viewer
-            ref={(el) => {
-              viewerRef.current = el;
-            }}
-            src={product.modelSrc}
-            poster={variant.posterSrc}
-            alt={`${product.name[locale]} — ${variant.name[locale]}`}
-            ar
-            ar-modes="webxr scene-viewer quick-look"
-            camera-controls
-            touch-action="pan-y"
-            auto-rotate={autoRotate || undefined}
-            environment-image="/hdri/studio_small_09_1k.hdr"
-            shadow-intensity="0.85"
-            shadow-softness="0.7"
-            exposure="1.06"
-            tone-mapping="aces"
-            camera-orbit={cameraOrbitStr}
-            interaction-prompt="none"
-            className="bg-plinth h-full w-full"
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.36, ease: GALLERY_EASE }}
+            className="h-full w-full"
           >
-            {showHotspots
-              ? product.hotspots.map((hotspot: DimensionHotspot) => (
-                  <button
-                    key={hotspot.id}
-                    type="button"
-                    slot={`hotspot-${hotspot.id}`}
-                    data-position={hotspot.position}
-                    data-normal={hotspot.normal}
-                    className="border-basalt bg-chalk/95 text-basalt border px-2.5 py-1 text-[11px] font-semibold shadow-sm"
-                  >
-                    <bdi dir="ltr">
-                      {hotspot.valueCm} {t('cmUnit')}
-                    </bdi>
-                  </button>
-                ))
-              : null}
-
-            <button
-              type="button"
-              slot="ar-button"
-              className="bg-bronze hover:bg-bronze-hover absolute end-4 bottom-4 inline-flex min-h-[44px] items-center gap-2 px-4 py-2 text-xs font-medium text-white shadow-md"
+            <model-viewer
+              ref={(el) => {
+                viewerRef.current = el;
+              }}
+              src={product.modelSrc}
+              poster={variant.posterSrc}
+              alt={`${product.name[locale]} — ${variant.name[locale]}`}
+              ar
+              ar-modes="webxr scene-viewer quick-look"
+              camera-controls
+              touch-action="pan-y"
+              auto-rotate={autoRotate || undefined}
+              environment-image="/hdri/studio_small_09_1k.hdr"
+              shadow-intensity="0.85"
+              shadow-softness="0.7"
+              exposure="1.06"
+              tone-mapping="aces"
+              camera-orbit={cameraOrbitStr}
+              interaction-prompt="none"
+              className="bg-plinth h-full w-full"
             >
-              <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{t('viewInRoom')}</span>
-            </button>
-          </model-viewer>
+              {showHotspots
+                ? product.hotspots.map((hotspot: DimensionHotspot) => (
+                    <button
+                      key={hotspot.id}
+                      type="button"
+                      slot={`hotspot-${hotspot.id}`}
+                      data-position={hotspot.position}
+                      data-normal={hotspot.normal}
+                      className="border-basalt bg-chalk/95 text-basalt border px-2.5 py-1 text-[11px] font-semibold shadow-sm"
+                    >
+                      <bdi dir="ltr">
+                        {hotspot.valueCm} {t('cmUnit')}
+                      </bdi>
+                    </button>
+                  ))
+                : null}
+
+              <button
+                type="button"
+                slot="ar-button"
+                className="bg-bronze hover:bg-bronze-hover absolute end-4 bottom-4 inline-flex min-h-[44px] items-center gap-2 px-4 py-2 text-xs font-medium text-white shadow-md transition-colors"
+              >
+                <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{t('viewInRoom')}</span>
+              </button>
+            </model-viewer>
+          </motion.div>
         )}
       </div>
 
