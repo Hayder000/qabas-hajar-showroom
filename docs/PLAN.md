@@ -418,7 +418,7 @@ Project5/
 - **Verification Commands:** `pnpm lint && pnpm typecheck && pnpm build`
 - **Commit:** `feat(catalog): build catalog filters, swatch image switching, compare, wishlist, and info pages`
 
-### [ ] Milestone 5 — Product Detail Page, Lazy 3D/AR Viewer & Checkout Flow
+### [x] Milestone 5 — Product Detail Page, Lazy 3D/AR Viewer & Checkout Flow
 - **Scope:** Build `/[locale]/products/[slug]/` with poster-first `<model-viewer>` lazy-loading (on tap or IntersectionObserver, with clean non-WebGL poster fallback), RTL-aware keyboard orbit/zoom/hotspot controls, AR trigger (`scene-viewer`/`webxr`/`quick-look`), variant switcher, 12-governorate shipping calculator, seeded reviews, recently viewed, related items, and sticky safe-area mobile Add-to-Cart bar. Build `/[locale]/checkout/` (4-step flow, `+962` validation, governorate shipping, COD, CliQ generated reference, and "Pay by Card (Demo)" modal with zero card inputs) and `/[locale]/order-confirmation/` (printable receipt).
 - **Acceptance Criteria:** 3D viewer never loads on initial page render; WebGL fallback displays cleanly; checkout validates `+962` numbers and generates receipt without collecting card data.
 - **Verification Commands:** `pnpm lint && pnpm typecheck && pnpm build`
