@@ -1,0 +1,57 @@
+{
+  "Meta": {
+    "brandName": "Qabas & Hajar",
+    "brandEnglish": "Qabas & Hajar",
+    "titleTemplate": "%s | Qabas & Hajar — Amman",
+    "defaultTitle": "Qabas & Hajar | Contemporary Architectural Furniture & Lighting in Amman",
+    "defaultDescription": "Amman architectural furniture and lighting gallery in walnut, oak, honed limestone, and patinated bronze. Interactive 3D inspection, room AR preview, and delivery across all Jordan governorates."
+  },
+  "DemoBanner": {
+    "badge": "Demo Mode",
+    "text": "Interactive portfolio showcase priced in JOD. Orders, CliQ codes, and card previews run locally for demonstration only; no payments are processed."
+  },
+  "Nav": {
+    "skipToContent": "Skip to main content",
+    "home": "Home",
+    "catalog": "Catalog",
+    "about": "About",
+    "delivery": "Delivery & Returns",
+    "contact": "Contact",
+    "wishlist": "Wishlist",
+    "compare": "Compare",
+    "cart": "Cart",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "switchLanguage": "العربية",
+    "switchLanguageLabel": "Switch language to Arabic",
+    "mainNavLabel": "Main navigation"
+  },
+  "Home": {
+    "heroTitle": "Stillness in timber, stone, and warm light",
+    "heroSubtitle": "The 2026 Amman collection of sculpted lounge seating, honed stone tables, slatted storage, and bronze luminaires built for calm interiors.",
+    "heroPrimaryCta": "Explore Catalog",
+    "heroSecondaryCta": "Craftsmanship Story",
+    "heroNote": "Interactive showcase — open any piece to inspect in 3D and View in your room AR."
+  },
+  "Footer": {
+    "showroomTitle": "Abdoun Showroom — Amman",
+    "showroomAddress": "Al-Ma'ari Terrace, Abdoun, Amman 11183, Jordan",
+    "hours": "Sat – Thu: 10:00 AM – 8:00 PM",
+    "phoneLabel": "Demo phone",
+    "phoneDisplay": "+962 79 000 0000",
+    "phoneDemoNote": "Placeholder number for demonstration",
+    "whatsappCta": "Chat on WhatsApp",
+    "linksTitle": "Gallery",
+    "serviceTitle": "Client Care",
+    "creditsTitle": "Asset Credits",
+    "poweredByPolyHaven": "Powered by Poly Haven",
+    "pixabayCredit": "Room photography via Pixabay",
+    "madeBy": "Made by: Hayderov",
+    "demoNotice": "Static demonstration storefront — cart and order history stay in local browser storage."
+  },
+  "Common": {
+    "currencyNote": "Prices in JOD",
+    "backToCatalog": "Back to Catalog",
+    "loading": "Loading..."
+  }
+}

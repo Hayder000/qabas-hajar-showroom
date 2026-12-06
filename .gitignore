@@ -1,0 +1,32 @@
+# Dependencies & Build Outputs
+node_modules/
+.next/
+out/
+build/
+.turbo/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+cloudflare.txt
+pixabay api key.txt
+
+# Local Tooling & Kit Files
+.agents/
+GEMINI.md
+INSTALL.md
+playwright.config.example.ts
+tests.mobile.example.ts
+.cache/
+tmp/
+
+# Test Artifacts
+test-results/
+playwright-report/
+blob-report/
+
+# OS
+.DS_Store
+Thumbs.db

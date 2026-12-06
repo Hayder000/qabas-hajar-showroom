@@ -1,0 +1,10 @@
+.next
+out
+node_modules
+public/models
+public/hdri
+public/decoders
+public/images
+pnpm-lock.yaml
+ASSETS.md
+docs
