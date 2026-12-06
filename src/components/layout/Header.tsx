@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Menu, X, Heart, ShoppingBag, Scale } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Link, usePathname } from '@/i18n/routing';
+import { useHasHydrated, useShowroomStore } from '@/store/useShowroomStore';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 export function Header() {
@@ -12,7 +13,18 @@ export function Header() {
   const tMeta = useTranslations('Meta');
   const locale = useLocale();
   const pathname = usePathname();
+  const hydrated = useHasHydrated();
+
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const cart = useShowroomStore((s) => s.cart);
+  const wishlist = useShowroomStore((s) => s.wishlist);
+  const compareSlugs = useShowroomStore((s) => s.compareSlugs);
+  const openCart = useShowroomStore((s) => s.openCart);
+
+  const cartCount = hydrated ? cart.reduce((sum, item) => sum + item.quantity, 0) : 0;
+  const wishlistCount = hydrated ? wishlist.length : 0;
+  const compareCount = hydrated ? compareSlugs.length : 0;
 
   const navLinks = [
     { href: '/', label: t('home') },
@@ -87,18 +99,28 @@ export function Header() {
                     <Link
                       href="/wishlist"
                       onClick={() => setMobileOpen(false)}
-                      className="text-basalt hover:bg-plaster flex min-h-[44px] items-center gap-2 px-3 py-2 text-base"
+                      className="text-basalt hover:bg-plaster flex min-h-[44px] items-center justify-between px-3 py-2 text-base"
                     >
-                      <Heart className="h-4 w-4" aria-hidden="true" />
-                      <span>{t('wishlist')}</span>
+                      <span className="flex items-center gap-2">
+                        <Heart className="h-4 w-4" aria-hidden="true" />
+                        <span>{t('wishlist')}</span>
+                      </span>
+                      {wishlistCount > 0 ? (
+                        <span className="text-bronze text-xs font-semibold">{wishlistCount}</span>
+                      ) : null}
                     </Link>
                     <Link
                       href="/compare"
                       onClick={() => setMobileOpen(false)}
-                      className="text-basalt hover:bg-plaster flex min-h-[44px] items-center gap-2 px-3 py-2 text-base"
+                      className="text-basalt hover:bg-plaster flex min-h-[44px] items-center justify-between px-3 py-2 text-base"
                     >
-                      <Scale className="h-4 w-4" aria-hidden="true" />
-                      <span>{t('compare')}</span>
+                      <span className="flex items-center gap-2">
+                        <Scale className="h-4 w-4" aria-hidden="true" />
+                        <span>{t('compare')}</span>
+                      </span>
+                      {compareCount > 0 ? (
+                        <span className="text-bronze text-xs font-semibold">{compareCount}</span>
+                      ) : null}
                     </Link>
                   </div>
                 </nav>
@@ -144,26 +166,42 @@ export function Header() {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <Link
             href="/compare"
-            aria-label={t('compare')}
-            className="border-hairline bg-chalk text-basalt hover:border-bronze hover:text-bronze hidden min-h-[44px] min-w-[44px] items-center justify-center border transition-colors sm:inline-flex"
+            aria-label={`${t('compare')} (${compareCount})`}
+            className="border-hairline bg-chalk text-basalt hover:border-bronze hover:text-bronze relative hidden min-h-[44px] min-w-[44px] items-center justify-center border transition-colors sm:inline-flex"
           >
             <Scale className="h-4 w-4" aria-hidden="true" />
+            {compareCount > 0 ? (
+              <span className="bg-basalt absolute -end-1.5 -top-1.5 inline-flex h-5 min-w-[20px] items-center justify-center px-1 text-[11px] font-semibold text-white">
+                {compareCount}
+              </span>
+            ) : null}
           </Link>
           <Link
             href="/wishlist"
-            aria-label={t('wishlist')}
-            className="border-hairline bg-chalk text-basalt hover:border-bronze hover:text-bronze inline-flex min-h-[44px] min-w-[44px] items-center justify-center border transition-colors"
+            aria-label={`${t('wishlist')} (${wishlistCount})`}
+            className="border-hairline bg-chalk text-basalt hover:border-bronze hover:text-bronze relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center border transition-colors"
           >
             <Heart className="h-4 w-4" aria-hidden="true" />
+            {wishlistCount > 0 ? (
+              <span className="bg-bronze absolute -end-1.5 -top-1.5 inline-flex h-5 min-w-[20px] items-center justify-center px-1 text-[11px] font-semibold text-white">
+                {wishlistCount}
+              </span>
+            ) : null}
           </Link>
-          <Link
-            href="/catalog"
-            aria-label={t('cart')}
-            className="bg-bronze hover:bg-bronze-hover inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-sm font-medium text-white transition-colors"
+          <button
+            type="button"
+            onClick={openCart}
+            aria-label={`${t('cart')} (${cartCount})`}
+            className="bg-bronze hover:bg-bronze-hover relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-sm font-medium text-white transition-colors"
           >
-            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="sr-only sm:not-sr-only sm:ms-1.5">{t('cart')}</span>
-          </Link>
+            {cartCount > 0 ? (
+              <span className="bg-timber ms-1 inline-flex h-5 min-w-[20px] items-center justify-center px-1 text-[11px] font-semibold text-white">
+                {cartCount}
+              </span>
+            ) : null}
+          </button>
           <LanguageSwitcher className="hidden sm:inline-flex" />
         </div>
       </div>

@@ -26,12 +26,89 @@
     "switchLanguageLabel": "التبديل إلى اللغة الإنجليزية",
     "mainNavLabel": "التنقل الرئيسي"
   },
+  "Categories": {
+    "all": "جميع المقتنيات",
+    "seating": "المقاعد",
+    "tables": "الطاولات",
+    "storage": "الخزائن والرفوف",
+    "lighting": "الإضاءة"
+  },
+  "Materials": {
+    "wood": "خشب جوز وبلوط",
+    "stone": "رخام وحجر جيري",
+    "leather": "جلد طبيعي",
+    "metal": "برونز وفولاذ",
+    "glass": "زجاج أوبال"
+  },
   "Home": {
     "heroTitle": "سكونُ الخشبِ، ونبضُ الحجرِ والضوء",
     "heroSubtitle": "تشكيلة عمّان ٢٠٢٦ من المقاعد المنحوتة، طاولات الرخام والجوز، ووحدات الإضاءة البرونزية — مصممة لهدوء المساحات المعاصرة.",
     "heroPrimaryCta": "استكشف المقتنيات",
     "heroSecondaryCta": "اكتشف فلسفة الحِرفة",
-    "heroNote": "عرض تجريبي تفاعلي — انقر على أي قطعة لاستكشافها ثلاثياً وبالواقع المعزز."
+    "heroSpotlightLabel": "قطعة الافتتاح",
+    "heroInspect3d": "عاين ثلاثياً وبالواقع المعزز",
+    "heroFinishPrompt": "اختر التشطيب لمعاينة الإضاءة والخامة",
+    "collectionsTitle": "الأقسام الأربعة",
+    "collectionsSubtitle": "ست عشرة قطعة متناغمة، صيغت من خشب البلوط والجوز والحجر الجيري والبرونز المعتّق.",
+    "collectionsCount": "{count} قطع",
+    "collectionsFrom": "تبدأ من {price}",
+    "signatureTitle": "مختارات الصالة",
+    "signatureSubtitle": "جرّب تبديل الخامات مباشرة على البطاقة أو افتح المعاينة الثلاثية الأبعاد.",
+    "viewAllCatalog": "تصفح كل المقتنيات",
+    "craftTitle": "حوار المادة في عمّان",
+    "craftBody": "تولد كل قطعة لدينا من ثبات الحجر الأردني ودقة النجارة المتداخلة والضوء الدافئ غير المباشر. نختار تشطيبات تزداد عمقاً مع الزمن، بدون لمعان مصطنع.",
+    "craftPoint1Title": "أخشاب مجففة ومزيتة يدوياً",
+    "craftPoint1Body": "أخشاب جوز وبلوط معالجة بزيوت نباتية تحافظ على مسام الخشب الحقيقية.",
+    "craftPoint2Title": "حجر طبيعي محمي المسام",
+    "craftPoint2Body": "ألواح رخام وحجر جيري مطفي مقاومة للاستخدام اليومي في غرف المعيشة.",
+    "craftPoint3Title": "إضاءة برونزية دافئة 2700K",
+    "craftPoint3Body": "مشتتات زجاجية مصنفرة تمنح إضاءة مريحة خالية من الوهج في المساء.",
+    "craftCta": "اقرأ قصة المعرض",
+    "lookbookTitle": "مساحات ملهمة في عمّان",
+    "lookbookSubtitle": "تنسيقات غرف حقيقية توضح توازن المقاعد والطاولات والإضاءة في بيوت الأردن.",
+    "lookbookFeatured": "قطع من هذا التنسيق",
+    "newsletterTitle": "دفتر الإطلاقات الخاصة",
+    "newsletterSubtitle": "اشترك لتصلك إشعارات الدفعات الجديدة ودعوات معارض عبدون (نموذج تجريبي).",
+    "newsletterPlaceholder": "بريدك الإلكتروني",
+    "newsletterSubmit": "اشتراك",
+    "newsletterInvalid": "يرجى إدخال بريد إلكتروني صحيح.",
+    "newsletterSuccess": "تم تسجيل بريدك في القائمة التجريبية بنجاح: {email}"
+  },
+  "ProductCard": {
+    "newBadge": "جديد",
+    "outOfStock": "نفدت الكمية",
+    "addToCart": "أضف للسلة",
+    "quickView": "معاينة سريعة",
+    "addWishlist": "أضف إلى المفضلة",
+    "removeWishlist": "إزالة من المفضلة",
+    "addCompare": "أضف للمقارنة",
+    "removeCompare": "إزالة من المقارنة",
+    "compareLimit": "يمكن مقارنة ٣ منتجات كحد أقصى",
+    "viewDetails": "التفاصيل والـ 3D",
+    "selectFinish": "اختيار تشطيب {name}"
+  },
+  "Cart": {
+    "title": "سلة المقتنيات",
+    "close": "إغلاق السلة",
+    "emptyTitle": "سلتك فارغة حالياً",
+    "emptyBody": "اختر قطعة من المعرض وعاين تفاصيلها وخاماتها قبل إضافتها.",
+    "browseCatalog": "استعراض المقتنيات",
+    "freeShippingUnlocked": "تأهل طلبك للشحن المجاني القياسي داخل الأردن.",
+    "freeShippingRemaining": "أضف {amount} للحصول على شحن قياسي مجاني.",
+    "promoLabel": "رمز الخصم التجريبي (جرب QABAS10 أو AMMAN15)",
+    "promoPlaceholder": "أدخل الرمز",
+    "promoApply": "تطبيق",
+    "promoRemove": "إزالة",
+    "promoInvalid": "الرمز غير صالح؛ جرب QABAS10 أو AMMAN15.",
+    "promoApplied": "تم تطبيق خصم {code}",
+    "subtotal": "المجموع الفرعي",
+    "discount": "الخصم",
+    "estimatedTotal": "الإجمالي التقديري",
+    "shippingAtCheckout": "يُحتسب التوصيل حسب المحافظة عند إتمام الطلب",
+    "checkoutCta": "إتمام الطلب (وضع تجريبي)",
+    "decreaseQty": "تقليل الكمية",
+    "increaseQty": "زيادة الكمية",
+    "removeItem": "حذف القطعة"
   },
   "Footer": {
     "showroomTitle": "معرض عبدون — عمّان",
@@ -44,7 +121,7 @@
     "linksTitle": "أقسام المعرض",
     "serviceTitle": "الخدمة والتوصيل",
     "creditsTitle": "المصادر والاعتمادات",
-    "poweredByPolyHaven": "مدعوم من Poly Haven",
+    "poweredByPolyHaven": "Powered by Poly Haven",
     "pixabayCredit": "صور الغرف من Pixabay",
     "madeBy": "المصمم و المطور: حيدروف",
     "demoNotice": "منصة عرض بدون بوابة دفع حقيقية — جميع البيانات محفوظة محلياً في المتصفح."
@@ -52,6 +129,7 @@
   "Common": {
     "currencyNote": "الأسعار بالدينار الأردني",
     "backToCatalog": "العودة إلى المقتنيات",
-    "loading": "جارٍ التحميل..."
+    "loading": "جارٍ التحميل...",
+    "close": "إغلاق"
   }
 }

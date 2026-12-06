@@ -1,8 +1,14 @@
 import type { Metadata } from 'next';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Link, routing, type AppLocale } from '@/i18n/routing';
-import { buildLocaleMetadata } from '@/lib/seo';
+import { routing, type AppLocale } from '@/i18n/routing';
+import { buildLocaleMetadata, SITE_URL } from '@/lib/seo';
+import { ShowroomHero } from '@/components/home/ShowroomHero';
+import { FeaturedCollections } from '@/components/home/FeaturedCollections';
+import { SignaturePieces } from '@/components/home/SignaturePieces';
+import { CraftsmanshipSection } from '@/components/home/CraftsmanshipSection';
+import { LifestyleLookbook } from '@/components/home/LifestyleLookbook';
+import { NewsletterSection } from '@/components/home/NewsletterSection';
 
 export async function generateMetadata({
   params,
@@ -18,6 +24,7 @@ export async function generateMetadata({
     path: '/',
     title: t('defaultTitle'),
     description: t('defaultDescription'),
+    imagePath: '/images/hero-showroom.webp',
   });
 }
 
@@ -25,31 +32,33 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const typedLocale: AppLocale = hasLocale(routing.locales, locale) ? locale : 'ar';
   setRequestLocale(typedLocale);
-  const t = await getTranslations({ locale: typedLocale, namespace: 'Home' });
+
+  const organizationLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FurnitureStore',
+    name: typedLocale === 'ar' ? 'قبس وحجر' : 'Qabas & Hajar',
+    url: `${SITE_URL}/${typedLocale}/`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Al-Maari Terrace, Abdoun',
+      addressLocality: 'Amman',
+      addressCountry: 'JO',
+    },
+    priceRange: 'JOD',
+  };
 
   return (
-    <section className="mx-auto flex min-h-[70svh] max-w-7xl flex-col justify-center gap-6 px-4 py-16 sm:px-6 lg:px-8">
-      <div className="max-w-2xl space-y-5">
-        <h1 className="font-display-title text-basalt text-4xl font-semibold sm:text-5xl">
-          {t('heroTitle')}
-        </h1>
-        <p className="text-slate text-base sm:text-lg">{t('heroSubtitle')}</p>
-        <div className="flex flex-wrap gap-3 pt-2">
-          <Link
-            href="/catalog"
-            className="bg-bronze hover:bg-bronze-hover inline-flex min-h-[44px] items-center justify-center px-6 py-3 text-sm font-medium text-white transition-colors"
-          >
-            {t('heroPrimaryCta')}
-          </Link>
-          <Link
-            href="/about"
-            className="border-hairline bg-chalk text-basalt hover:border-bronze inline-flex min-h-[44px] items-center justify-center border px-6 py-3 text-sm font-medium transition-colors"
-          >
-            {t('heroSecondaryCta')}
-          </Link>
-        </div>
-        <p className="text-slate text-sm">{t('heroNote')}</p>
-      </div>
-    </section>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
+      />
+      <ShowroomHero />
+      <FeaturedCollections />
+      <SignaturePieces />
+      <CraftsmanshipSection />
+      <LifestyleLookbook />
+      <NewsletterSection />
+    </>
   );
 }

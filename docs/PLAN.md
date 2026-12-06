@@ -406,7 +406,7 @@ Project5/
 - **Verification Commands:** `node scripts/verify-assets.mjs && pnpm lint && pnpm typecheck && pnpm build`
 - **Commit:** `feat(assets): add poly haven 3d models, studio renders, pixabay photography, and ASSETS.md`
 
-### [ ] Milestone 3 — Data Layer, Persisted Store & Home Showcase
+### [x] Milestone 3 — Data Layer, Persisted Store & Home Showcase
 - **Scope:** Create typed data modules (`catalog.ts`, `governorates.ts`, `reviews.ts`, `lifestyle.ts`), Zustand persisted store (`cart`, `wishlist`, `compare`, `recentlyViewed`, `lastOrder`), `Intl` JOD 3-decimal formatter, and complete the **Home** page (`ShowroomHero` with scroll-driven framing + interactive finish spotlight using high-res posters only, `FeaturedCollections`, `CraftsmanshipSection`, `LifestyleLookbook`, mock `NewsletterForm`), plus global `CartDrawer` with free-shipping bar and promo code support.
 - **Acceptance Criteria:** Home loads with zero 3D/GLB network payload, interactive Cart Drawer works in RTL and LTR and persists across reload.
 - **Verification Commands:** `pnpm lint && pnpm typecheck && pnpm build`

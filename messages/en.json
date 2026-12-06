@@ -26,12 +26,89 @@
     "switchLanguageLabel": "Switch language to Arabic",
     "mainNavLabel": "Main navigation"
   },
+  "Categories": {
+    "all": "All Pieces",
+    "seating": "Seating",
+    "tables": "Tables",
+    "storage": "Storage",
+    "lighting": "Lighting"
+  },
+  "Materials": {
+    "wood": "Walnut & Oak",
+    "stone": "Marble & Stone",
+    "leather": "Full-Grain Leather",
+    "metal": "Bronze & Steel",
+    "glass": "Opal Glass"
+  },
   "Home": {
     "heroTitle": "Stillness in timber, stone, and warm light",
     "heroSubtitle": "The 2026 Amman collection of sculpted lounge seating, honed stone tables, slatted storage, and bronze luminaires built for calm interiors.",
     "heroPrimaryCta": "Explore Catalog",
     "heroSecondaryCta": "Craftsmanship Story",
-    "heroNote": "Interactive showcase — open any piece to inspect in 3D and View in your room AR."
+    "heroSpotlightLabel": "Launch Spotlight",
+    "heroInspect3d": "Inspect in 3D & Room AR",
+    "heroFinishPrompt": "Select a finish to preview material tone",
+    "collectionsTitle": "The Four Departments",
+    "collectionsSubtitle": "Sixteen cohesive contemporary pieces shaped in oiled walnut, oak, honed stone, and aged bronze.",
+    "collectionsCount": "{count} pieces",
+    "collectionsFrom": "From {price}",
+    "signatureTitle": "Gallery Highlights",
+    "signatureSubtitle": "Switch material swatches right on any piece or open the 3D and AR studio.",
+    "viewAllCatalog": "View Full Catalog",
+    "craftTitle": "Material Dialogue in Amman",
+    "craftBody": "Every piece balances grounded Jordanian stonework, exposed timber joinery, and low-glare warm illumination. We work exclusively with matte, tactile surfaces that deepen gracefully over years of daily use.",
+    "craftPoint1Title": "Hand-Rubbed Solid Timber",
+    "craftPoint1Body": "Kiln-dried oak and walnut finished with natural plant oils that preserve open grain.",
+    "craftPoint2Title": "Honed & Sealed Stone",
+    "craftPoint2Body": "Low-sheen marble and limestone slabs sealed against everyday living room wear.",
+    "craftPoint3Title": "2700K Glare-Free Optics",
+    "craftPoint3Body": "Acid-etched opal glass diffusers paired with patinated bronze shades for quiet evenings.",
+    "craftCta": "Read Showroom Story",
+    "lookbookTitle": "Amman Room Studies",
+    "lookbookSubtitle": "Interior studies showing how seating, stone tables, and bronze luminaires anchor real living spaces.",
+    "lookbookFeatured": "Pieces in this room",
+    "newsletterTitle": "Private Launch Dispatch",
+    "newsletterSubtitle": "Receive restock dates and Abdoun gallery viewing invitations (demo preview).",
+    "newsletterPlaceholder": "Your email address",
+    "newsletterSubmit": "Subscribe",
+    "newsletterInvalid": "Please enter a valid email address.",
+    "newsletterSuccess": "Added to our demo preview list: {email}"
+  },
+  "ProductCard": {
+    "newBadge": "New",
+    "outOfStock": "Sold Out",
+    "addToCart": "Add to Cart",
+    "quickView": "Quick View",
+    "addWishlist": "Add to wishlist",
+    "removeWishlist": "Remove from wishlist",
+    "addCompare": "Compare piece",
+    "removeCompare": "Remove from compare",
+    "compareLimit": "You can compare up to 3 pieces",
+    "viewDetails": "Details & 3D",
+    "selectFinish": "Select {name} finish"
+  },
+  "Cart": {
+    "title": "Your Selection",
+    "close": "Close cart",
+    "emptyTitle": "Your cart is currently empty",
+    "emptyBody": "Explore our seating, stone tables, storage, and luminaires in studio view or 3D.",
+    "browseCatalog": "Browse Catalog",
+    "freeShippingUnlocked": "Your order qualifies for complimentary standard delivery in Jordan.",
+    "freeShippingRemaining": "Add {amount} more for complimentary standard shipping.",
+    "promoLabel": "Demo promo code (try QABAS10 or AMMAN15)",
+    "promoPlaceholder": "Enter code",
+    "promoApply": "Apply",
+    "promoRemove": "Remove",
+    "promoInvalid": "Invalid demo code. Try QABAS10 or AMMAN15.",
+    "promoApplied": "Code {code} applied",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "estimatedTotal": "Estimated Total",
+    "shippingAtCheckout": "Governorate delivery calculated at checkout",
+    "checkoutCta": "Proceed to Checkout (Demo)",
+    "decreaseQty": "Decrease quantity",
+    "increaseQty": "Increase quantity",
+    "removeItem": "Remove item"
   },
   "Footer": {
     "showroomTitle": "Abdoun Showroom — Amman",
@@ -52,6 +129,7 @@
   "Common": {
     "currencyNote": "Prices in JOD",
     "backToCatalog": "Back to Catalog",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "close": "Close"
   }
 }

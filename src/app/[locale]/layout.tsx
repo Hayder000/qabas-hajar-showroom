@@ -8,6 +8,7 @@ import { routing, type AppLocale } from '@/i18n/routing';
 import { DemoBanner } from '@/components/layout/DemoBanner';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { CartDrawer } from '@/components/cart/CartDrawer';
 
 const tenorSans = Tenor_Sans({
   subsets: ['latin'],
@@ -103,6 +104,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer />
+          <CartDrawer />
         </NextIntlClientProvider>
       </body>
     </html>
