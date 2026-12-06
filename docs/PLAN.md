@@ -412,7 +412,7 @@ Project5/
 - **Verification Commands:** `pnpm lint && pnpm typecheck && pnpm build`
 - **Commit:** `feat(home): implement catalog data, persisted store, cart drawer, and showroom home`
 
-### [ ] Milestone 4 — Catalog, Quick View, Compare, Wishlist & Secondary Pages
+### [x] Milestone 4 — Catalog, Quick View, Compare, Wishlist & Secondary Pages
 - **Scope:** Build `/[locale]/catalog/` (instant search, bottom-sheet mobile filters + desktop sidebar filters, sort, interactive card color swatches swapping thumbnail images, Quick View modal, Wishlist toggle, max-3 Compare selection bar), plus `/[locale]/wishlist/`, `/[locale]/compare/`, `/[locale]/about/`, `/[locale]/delivery-returns/`, and `/[locale]/contact/` (with WhatsApp primary CTA and demo contact info).
 - **Acceptance Criteria:** Filtering, sorting, search, card swatches, wishlist, and 3-item compare work seamlessly at 320px–1440px in both `ar` and `en`.
 - **Verification Commands:** `pnpm lint && pnpm typecheck && pnpm build`
