@@ -400,7 +400,7 @@ Project5/
 - **Verification Commands:** `pnpm lint && pnpm typecheck && pnpm build`
 - **Commit:** `chore: scaffold bilingual nextjs showroom shell and design tokens`
 
-### [ ] Milestone 2 — Asset Pipeline (Poly Haven, GLB Optimization, Studio Renders & Pixabay)
+### [x] Milestone 2 — Asset Pipeline (Poly Haven, GLB Optimization, Studio Renders & Pixabay)
 - **Scope:** Implement and run `scripts/fetch-polyhaven.mjs`, (if approved) `scripts/build-lighting-models.mjs`, `scripts/optimize-models.mjs` (enforcing ≤ 1.5 MB ceiling & ≤ 800 KB target per GLB), `scripts/render-studio-assets.mjs` (single shared `studio_small_09` HDRI + camera rig producing uniform product & variant WebP images), and `scripts/fetch-pixabay.mjs` (~20 local WebP lifestyle photos). Generate `ASSETS.md` listing every asset's source, ID/slug, author, and license.
 - **Acceptance Criteria:** All 16 GLBs pass byte-budget check; all variant thumbnails and posters exist under `public/images/products/`; ~20 local WebP photos exist under `public/images/lifestyle/`; `ASSETS.md` is complete; zero runtime API calls or hotlinks.
 - **Verification Commands:** `node scripts/verify-assets.mjs && pnpm lint && pnpm typecheck && pnpm build`
