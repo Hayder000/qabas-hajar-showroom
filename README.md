@@ -2,7 +2,7 @@
 
 Bilingual (Arabic RTL default, English LTR) static storefront and 3D/AR architectural showcase for a fictional contemporary furniture and lighting showroom in Abdoun, Amman, Jordan.
 
-**Live Demo:** Static Cloudflare Pages bundle ready (`pnpm build` outputs `out/`). Deployment URL will be linked here once published to Cloudflare Pages.
+**Live Demo:** [https://qabas-hajar.pages.dev](https://qabas-hajar.pages.dev) (hosted statically on Cloudflare Pages)
 
 > **Demo Notice:** All prices are shown in Jordanian Dinars (`JOD` with 3 decimal places). Cart, wishlist, compare tray, newsletter, CliQ payment references, and Cash on Delivery checkout persist locally in browser storage (`localStorage`). No real payments or card inputs exist anywhere in the application. The showroom phone (`+962 79 000 0000`) is a non-working placeholder number.
 
