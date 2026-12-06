@@ -48,7 +48,7 @@ export const LIFESTYLE_ROOMS: LifestyleRoom[] = [
 ];
 
 export const CRAFT_GALLERY_PHOTOS = {
-  joinery: '/images/lifestyle/lifestyle-19.webp',
+  joinery: '/images/lifestyle/lifestyle-10.webp',
   lighting: '/images/lifestyle/lifestyle-16.webp',
   showroom: '/images/lifestyle/lifestyle-06.webp',
   minimalLiving: '/images/lifestyle/lifestyle-05.webp',

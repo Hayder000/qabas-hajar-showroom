@@ -1,9 +1,8 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useLocale, useTranslations } from 'next-intl';
-import { useSearchParams } from 'next/navigation';
 import { Scale, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Link, type AppLocale } from '@/i18n/routing';
 import { CATALOG_PRODUCTS, getProductBySlug, isProductInStock } from '@/data/catalog';
@@ -30,18 +29,32 @@ function parseInitialCategory(param: string | null): CategoryId | 'all' {
   return 'all';
 }
 
+function subscribePopState(callback: () => void) {
+  window.addEventListener('popstate', callback);
+  return () => window.removeEventListener('popstate', callback);
+}
+
+function getCategoryFromLocation(): CategoryId | 'all' {
+  if (typeof window === 'undefined') {
+    return 'all';
+  }
+  return parseInitialCategory(new URLSearchParams(window.location.search).get('category'));
+}
+
 export function CatalogView() {
   const locale = useLocale() as AppLocale;
   const t = useTranslations('Catalog');
-  const searchParams = useSearchParams();
   const hydrated = useHasHydrated();
+  const urlCategory = useSyncExternalStore<CategoryId | 'all'>(
+    subscribePopState,
+    getCategoryFromLocation,
+    () => 'all',
+  );
 
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOrder, setSortOrder] = useState<SortOrder>('featured');
-  const [filters, setFilters] = useState<CatalogFilterState>(() => ({
-    ...DEFAULT_FILTERS,
-    category: parseInitialCategory(searchParams.get('category')),
-  }));
+  const [categoryOverride, setCategoryOverride] = useState<CategoryId | 'all' | null>(null);
+  const [filterState, setFilterState] = useState<CatalogFilterState>(DEFAULT_FILTERS);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [quickViewTarget, setQuickViewTarget] = useState<{
     product: Product;
@@ -51,6 +64,19 @@ export function CatalogView() {
   const compareSlugs = useShowroomStore((s) => s.compareSlugs);
   const removeCompare = useShowroomStore((s) => s.removeCompare);
   const clearCompare = useShowroomStore((s) => s.clearCompare);
+
+  const filters = useMemo<CatalogFilterState>(
+    () => ({
+      ...filterState,
+      category: categoryOverride ?? urlCategory,
+    }),
+    [filterState, categoryOverride, urlCategory],
+  );
+
+  function handleFilterChange(next: CatalogFilterState) {
+    setCategoryOverride(next.category);
+    setFilterState(next);
+  }
 
   const activeCompare = hydrated ? compareSlugs : [];
 
@@ -101,7 +127,8 @@ export function CatalogView() {
   }, [filters, searchQuery, sortOrder]);
 
   function resetAll() {
-    setFilters(DEFAULT_FILTERS);
+    setCategoryOverride('all');
+    setFilterState(DEFAULT_FILTERS);
     setSearchQuery('');
   }
 
@@ -171,7 +198,7 @@ export function CatalogView() {
                 <div className="flex-1 overflow-y-auto overscroll-contain p-5">
                   <CatalogFilterControls
                     filters={filters}
-                    onChange={setFilters}
+                    onChange={handleFilterChange}
                     onReset={resetAll}
                   />
                 </div>
@@ -211,7 +238,11 @@ export function CatalogView() {
       <div className="mt-8 grid gap-8 lg:grid-cols-12">
         <aside className="hidden lg:col-span-3 lg:block">
           <div className="border-hairline bg-chalk sticky top-24 border p-5">
-            <CatalogFilterControls filters={filters} onChange={setFilters} onReset={resetAll} />
+            <CatalogFilterControls
+              filters={filters}
+              onChange={handleFilterChange}
+              onReset={resetAll}
+            />
           </div>
         </aside>
 

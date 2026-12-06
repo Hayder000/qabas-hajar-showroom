@@ -136,15 +136,20 @@ export function LazyModelViewer({ product, variant }: LazyModelViewerProps) {
 
     let observer: IntersectionObserver | null = null;
     let isVisible = false;
+    let armed = false;
+    const armTimer = window.setTimeout(() => {
+      armed = true;
+    }, 250);
 
     const tryAutoLoadOnScroll = () => {
-      if (isVisible && window.scrollY > 40) {
+      if (armed && isVisible && window.scrollY > 40) {
         cleanup();
         void loadModelViewerModule();
       }
     };
 
     const cleanup = () => {
+      window.clearTimeout(armTimer);
       window.removeEventListener('scroll', tryAutoLoadOnScroll);
       observer?.disconnect();
     };
@@ -153,7 +158,7 @@ export function LazyModelViewer({ product, variant }: LazyModelViewerProps) {
       observer = new IntersectionObserver(
         (entries) => {
           isVisible = entries.some((entry) => entry.isIntersecting);
-          if (isVisible && window.scrollY > 40) {
+          if (armed && isVisible && window.scrollY > 40) {
             cleanup();
             void loadModelViewerModule();
           }
@@ -409,7 +414,7 @@ export function LazyModelViewer({ product, variant }: LazyModelViewerProps) {
             onClick={() => setShowHotspots((v) => !v)}
             aria-pressed={showHotspots}
             aria-label={t('toggleHotspots')}
-            className={`inline-flex h-11 items-center gap-1.5 border px-3 text-xs font-medium disabled:opacity-40 ${
+            className={`inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 border px-3 text-xs font-medium disabled:opacity-40 ${
               showHotspots
                 ? 'border-bronze bg-plinth text-bronze'
                 : 'border-hairline bg-plaster text-basalt'

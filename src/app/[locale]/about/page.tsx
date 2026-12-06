@@ -57,6 +57,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             alt={t('storyTitle')}
             width={1280}
             height={853}
+            fetchPriority="high"
             className="aspect-[16/10] h-full w-full object-cover"
           />
         </div>

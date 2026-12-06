@@ -35,7 +35,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/catalog"
-                  className="text-slate hover:text-bronze inline-flex min-h-[44px] items-center"
+                  className="text-slate hover:text-bronze inline-flex min-h-[44px] min-w-[44px] items-center"
                 >
                   {tNav('catalog')}
                 </Link>
@@ -43,7 +43,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/about"
-                  className="text-slate hover:text-bronze inline-flex min-h-[44px] items-center"
+                  className="text-slate hover:text-bronze inline-flex min-h-[44px] min-w-[44px] items-center"
                 >
                   {tNav('about')}
                 </Link>
@@ -51,7 +51,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/compare"
-                  className="text-slate hover:text-bronze inline-flex min-h-[44px] items-center"
+                  className="text-slate hover:text-bronze inline-flex min-h-[44px] min-w-[44px] items-center"
                 >
                   {tNav('compare')}
                 </Link>
@@ -59,7 +59,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/wishlist"
-                  className="text-slate hover:text-bronze inline-flex min-h-[44px] items-center"
+                  className="text-slate hover:text-bronze inline-flex min-h-[44px] min-w-[44px] items-center"
                 >
                   {tNav('wishlist')}
                 </Link>
@@ -73,7 +73,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/delivery-returns"
-                  className="text-slate hover:text-bronze inline-flex min-h-[44px] items-center"
+                  className="text-slate hover:text-bronze inline-flex min-h-[44px] min-w-[44px] items-center"
                 >
                   {tNav('delivery')}
                 </Link>
@@ -81,7 +81,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="text-slate hover:text-bronze inline-flex min-h-[44px] items-center"
+                  className="text-slate hover:text-bronze inline-flex min-h-[44px] min-w-[44px] items-center"
                 >
                   {tNav('contact')}
                 </Link>

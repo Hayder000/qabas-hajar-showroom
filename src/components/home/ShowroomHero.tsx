@@ -40,7 +40,7 @@ export function ShowroomHero() {
           className="space-y-6 lg:col-span-5"
         >
           <div className="space-y-4">
-            <h1 className="font-display-title text-basalt text-4xl leading-[1.15] font-semibold sm:text-5xl lg:text-[3.35rem]">
+            <h1 className="font-display-title text-basalt text-[1.85rem] leading-[1.18] font-semibold sm:text-5xl lg:text-[3.35rem] rtl:leading-[1.45]">
               {t('heroTitle')}
             </h1>
             <p className="text-slate max-w-xl text-base sm:text-lg">{t('heroSubtitle')}</p>

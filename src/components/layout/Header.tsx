@@ -36,8 +36,8 @@ export function Header() {
 
   return (
     <header className="no-print border-hairline bg-plaster/95 sticky top-0 z-40 border-b backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
             <Dialog.Trigger asChild>
               <button
@@ -134,9 +134,9 @@ export function Header() {
 
           <Link
             href="/"
-            className="text-basalt hover:text-bronze inline-flex min-h-[44px] items-center gap-2 transition-colors"
+            className="text-basalt hover:text-bronze inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap transition-colors"
           >
-            <span className="font-display-title text-xl font-semibold tracking-tight sm:text-2xl">
+            <span className="font-display-title text-lg font-semibold tracking-tight sm:text-2xl">
               {tMeta('brandName')}
             </span>
           </Link>
@@ -202,7 +202,9 @@ export function Header() {
               </span>
             ) : null}
           </button>
-          <LanguageSwitcher className="hidden sm:inline-flex" />
+          <div className="hidden sm:block">
+            <LanguageSwitcher />
+          </div>
         </div>
       </div>
     </header>

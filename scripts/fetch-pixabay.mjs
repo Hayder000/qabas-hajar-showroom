@@ -123,8 +123,8 @@ async function main() {
     }
     const rawBuf = Buffer.from(await res.arrayBuffer());
     await sharp(rawBuf)
-      .resize(1600, 1067, { fit: 'inside', withoutEnlargement: true })
-      .webp({ quality: 82 })
+      .resize(1200, 800, { fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 75, effort: 6 })
       .toFile(outPath);
 
     const meta = await sharp(outPath).metadata();

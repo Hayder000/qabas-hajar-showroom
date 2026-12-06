@@ -92,17 +92,23 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
         aria-label="Breadcrumb"
         className="text-slate mb-6 flex flex-wrap items-center gap-2 text-xs"
       >
-        <Link href="/" className="hover:text-bronze inline-flex min-h-[44px] items-center">
+        <Link
+          href="/"
+          className="hover:text-bronze inline-flex min-h-[44px] min-w-[44px] items-center px-1"
+        >
           {t('breadcrumbHome')}
         </Link>
         <span aria-hidden="true">/</span>
-        <Link href="/catalog" className="hover:text-bronze inline-flex min-h-[44px] items-center">
+        <Link
+          href="/catalog"
+          className="hover:text-bronze inline-flex min-h-[44px] min-w-[44px] items-center px-1"
+        >
           {t('breadcrumbCatalog')}
         </Link>
         <span aria-hidden="true">/</span>
         <Link
           href={`/catalog?category=${product.category}`}
-          className="hover:text-bronze inline-flex min-h-[44px] items-center"
+          className="hover:text-bronze inline-flex min-h-[44px] min-w-[44px] items-center px-1"
         >
           {tCat(product.category)}
         </Link>

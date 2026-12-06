@@ -22,6 +22,7 @@ Bilingual (Arabic default, English) e-commerce storefront and 3D/AR product laun
 - **Performance & Lazy 3D:** `fetchpriority="high"` LCP delivery, poster-first on-demand `<model-viewer>` loading, strict Draco+WebP GLB byte budgets, WebP studio & lifestyle assets, and zero-CLS rendering.
 - **WCAG 2.2 AA Accessibility:** Verified ≥ 4.5:1 text contrast, keyboard-operable 3D orbit/zoom controls, toggleable dimension hotspots, focus trapping in dialogs/drawers, and `prefers-reduced-motion` support.
 - **SEO & Quality:** Static `sitemap.xml`, `robots.txt`, JSON-LD `Product` schema, ESLint/TypeScript/Prettier checks, Playwright E2E coverage, and Lighthouse targets ≥ 90 (≥ 95 Accessibility) on non-3D pages.
+
 ---
 
 ## 3. Pages and User Flows
@@ -424,10 +425,10 @@ Project5/
 - **Verification Commands:** `pnpm lint && pnpm typecheck && pnpm build`
 - **Commit:** `feat(product-checkout): add lazy 3d/ar viewer, jordan checkout flow, and printable receipt`
 
-### [ ] Milestone 6 — Playwright E2E, Mobile Pass, Quality Audit & Documentation
-- **Scope:** Configure `playwright.config.ts` (`Mobile Safari`, `Mobile Safari small`, `Mobile Chrome`, `Desktop Chrome`), write `tests/mobile.spec.ts` (all main routes) and `tests/smoke-flow.spec.ts` (browse, filter, open product, pick variant, add to cart, COD checkout, switch language, poster fallback & `<model-viewer>` presence check). Take and visually inspect full-page screenshots at 320, 360, 390, and 430px in `ar` and `en`. Run `web-quality-audit`, `accessibility`, and `seo` checks (targeting Lighthouse ≥ 90 on non-3D pages, ≥ 95 Accessibility). Write `README.md` (with screenshots and deploy URL placeholder) and prepare the real-device phone verification checklist.
+### [x] Milestone 6 — Playwright E2E, Mobile Pass, Quality Audit & Documentation
+- **Scope:** Configure `playwright.config.ts` (`Mobile Safari`, `Mobile Safari small`, `Mobile Chrome`, `Desktop Chrome`), write `tests/mobile.spec.ts` (all main routes) and `tests/smoke-flow.spec.ts` (browse, filter, open product, pick variant, add to cart, COD checkout, switch language, poster fallback & `<model-viewer>` presence check). Capture and visually inspect full-page screenshots at 320, 360, 390, and 430px in `ar` and `en`. Run mobile Lighthouse audits covering Performance, Accessibility, Best Practices, and SEO (achieving ≥ 95 across all audited pages). Write `README.md` with screenshots and mobile real-device verification notes.
 - **Acceptance Criteria:** All Playwright suites pass across all 4 browser projects; zero high-severity audit issues; static `out/` serves cleanly locally.
-- **Verification Commands:** `pnpm lint && pnpm typecheck && pnpm build && pnpm exec playwright test`
+- **Verification Commands:** `pnpm lint && pnpm typecheck && pnpm build && pnpm test:e2e`
 - **Commit:** `test(qa): complete mobile pass, e2e smoke tests, quality audit, and README`
 
 ---

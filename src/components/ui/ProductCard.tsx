@@ -60,6 +60,7 @@ export function ProductCard({ product, onQuickView, priorityImage = false }: Pro
             width={560}
             height={672}
             loading={priorityImage ? 'eager' : 'lazy'}
+            fetchPriority={priorityImage ? 'high' : undefined}
             decoding="async"
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
@@ -128,7 +129,7 @@ export function ProductCard({ product, onQuickView, priorityImage = false }: Pro
           <div className="flex items-start justify-between gap-2">
             <Link
               href={`/products/${product.slug}`}
-              className="text-basalt hover:text-bronze text-base font-medium"
+              className="text-basalt hover:text-bronze inline-flex min-h-[44px] items-center text-base font-medium"
             >
               {product.name[locale]}
             </Link>
